@@ -51,49 +51,28 @@ pip install -r requirements.txt
 
 ## End-to-End Workflow
 
-### Phase 1: Data Collection (The "Teaching" Phase)
+A quick 4-step pipeline to get your detector running:
 
-```bash
-python scripts/data_collection.py
-```
+1. **📷 Phase 1: Collect Data**
+   ```bash
+   python scripts/data_collection.py
+   ```
+   > Enter a Class ID (0-14) ➔ Perform gesture ➔ Press `r` to burst-record 100 samples ➔ Repeat for all classes.
 
-1. The script will ask you for a **Class ID** (0 to 14).
-2. Perform your expression/gesture in front of the camera.
-3. Press **`r`** to start a **burst capture**. It will automatically record 100 samples over a few seconds while displaying a progress bar.
-4. Repeat this process to gather 150–200+ samples for all 15 classes to ensure a balanced dataset.
-5. Press **`q`** to quit.
+2. **🧠 Phase 2: Train Model**
+   ```bash
+   python scripts/train_model.py
+   ```
+   > Automatically shuffles data, trains the Random Forest, outputs accuracy metrics, and saves the "brain" to the `models/` folder.
 
-### Phase 2: Model Training (The "Learning" Phase)
+3. **🖼️ Phase 3: Setup Memes**
+   > Drop `.jpg` or `.png` images into the `memes/` folder and name them exactly by their matching Class ID (e.g., `0.png`, `1.jpeg`). 
 
-```bash
-python scripts/train_model.py
-```
-
-The script will automatically shuffle your dataset to prevent bias, train a Random Forest model on your 15 classes, and output the accuracy, classification report, and confusion matrix. The "brain" is then saved to the `models/` folder.
-
-### Phase 3: Setup Memes (The "Creative" Phase)
-
-Place your meme images in the `memes/` folder. They must be named exactly with the corresponding integer Class IDs:
-
-```text
-memes/
-├── 0.jpeg
-├── 1.png
-├── 2.jpg
-└── ...
-```
-
-Both `.png` (with transparency) and `.jpg`/`.jpeg` are supported. If a Class ID doesn't have a meme mapped to it, the app will simply display "Neutral".
-
-### Phase 4: Live Inference (The "Playing" Phase)
-
-```bash
-python scripts/run_inference.py
-```
-
-- **Left half**: Clean live webcam feed displaying your detected Class ID in a neat banner.
-- **Right half**: The mapped meme image stretched to perfectly fill the panel!
-- Press **`q`** to quit.
+4. **🚀 Phase 4: Live Inference**
+   ```bash
+   python scripts/run_inference.py
+   ```
+   > Launches the live split-screen UI! Marker-less webcam feed on the left, instantly reacting meme overlays on the right.
 
 ## How It Works Behind the Scenes
 
