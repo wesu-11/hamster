@@ -19,25 +19,7 @@ Detect facial expressions and hand gestures in real-time using your webcam, and 
 | Video Capture | OpenCV |
 | Face & Hand Landmarks | MediaPipe (via CVZone) |
 | Classification | Scikit-Learn (RandomForestClassifier) |
-| Serialization | Joblib |
-
-## Project Structure
-
-```text
-meme/
-├── data/landmarks.csv          # Collected training data
-├── models/
-│   ├── gesture_model.pkl       # Trained model
-│   └── label_encoder.pkl       # Label encoder
-├── memes/                      # YOUR meme images (0.png, 1.jpeg, etc.)
-├── scripts/
-│   ├── data_collection.py      # Step 1: Collect data
-│   ├── train_model.py          # Step 2: Train model
-│   └── run_inference.py        # Step 3: Run detector
-├── utils/overlay.py            # PNG overlay utility
-├── requirements.txt
-└── README.md
-```
+| Serialization | Joblib 
 
 ## Setup
 
