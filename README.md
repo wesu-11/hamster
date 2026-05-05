@@ -2,7 +2,7 @@
 
 Detect facial expressions and hand gestures in real-time using your webcam, and display corresponding meme images alongside the video feed.
 
-## 🚀 Implementation Highlights & Current Status
+## Implementation Highlights & Current Status
 
 - **Balanced Dataset:** Successfully collected and curated a perfectly balanced custom dataset of exactly 3,000 samples across 15 different gesture/expression classes (200 samples per class).
 - **High-Accuracy Model Trained:** Trained a Random Forest Classifier that achieved an impressive **98.3% accuracy** on the test set. The pre-trained model is already saved and ready to use!
