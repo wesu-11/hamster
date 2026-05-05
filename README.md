@@ -49,36 +49,25 @@ meme/
 pip install -r requirements.txt
 ```
 
-## End-to-End Workflow
+## Project Workflow
 
-A quick 4-step pipeline to get your detector running:
+1. **Landmark Acquisition**
+   Capture facial and hand landmark coordinates for 15 classes (0–14) using `scripts/data_collection.py`. This generates the raw coordinate data required for the training set.
 
-1. **📷 Phase 1: Collect Data**
-   ```bash
-   python scripts/data_collection.py
-   ```
-   > Enter a Class ID (0-14) ➔ Perform gesture ➔ Press `r` to burst-record 100 samples ➔ Repeat for all classes.
+2. **Model Training**
+   Process the captured landmarks through `scripts/train_model.py`. The script shuffles the data, trains a **Random Forest classifier**, and exports the serialized model to the `models/` directory.
 
-2. **🧠 Phase 2: Train Model**
-   ```bash
-   python scripts/train_model.py
-   ```
-   > Automatically shuffles data, trains the Random Forest, outputs accuracy metrics, and saves the "brain" to the `models/` folder.
+3. **Asset Mapping**
+   Populate the `memes/` directory with image files. Each file must be named to match its corresponding integer Class ID (e.g., `0.jpg`, `1.png`) to link specific gestures to visual outputs.
 
-3. **🖼️ Phase 3: Setup Memes**
-   > Drop `.jpg` or `.png` images into the `memes/` folder and name them exactly by their matching Class ID (e.g., `0.png`, `1.jpeg`). 
+4. **Real-Time Detection**
+   Execute `scripts/run_inference.py` to launch the live detector. The system performs real-time coordinate extraction, passes data through the model, and displays the mapped meme in a dual-pane interface.
 
-4. **🚀 Phase 4: Live Inference**
-   ```bash
-   python scripts/run_inference.py
-   ```
-   > Launches the live split-screen UI! Marker-less webcam feed on the left, instantly reacting meme overlays on the right.
+## System Architecture & Logic
 
-## How It Works Behind the Scenes
-
-1. **Landmark Extraction**: CVZone/MediaPipe extracts 468 face landmarks and 21 hand landmarks per frame.
-2. **Depth Extraction**: The scripts specifically dive into the raw MediaPipe engine to pull out the hidden `Z` (depth) coordinate to ensure 3D accuracy.
-3. **Normalization**: Landmarks are made mathematically position-invariant by subtracting a reference point (nose tip for face, wrist for hand). This means the model learns the gesture itself, not where you are sitting in the room.
-4. **Classification**: The normalized feature vector (1404 face features + 63 hand features = 1467 features) is fed directly into the trained Random Forest algorithm.
-5. **Anti-Flicker Smoothing**: A rolling "majority vote" algorithm over the last 10 frames prevents the meme from violently flickering if your webcam glitches for a millisecond.
-6. **Display Rendering**: The predicted Class ID selects the mapped meme, which is then dynamically resized and alpha-blended (if transparent) seamlessly onto the right half of the screen.
+*   **Geometric Feature Extraction**: Utilizes CVZone and MediaPipe to track 489 total landmarks (468 facial, 21 hand) per frame.
+*   **Depth-Aware Processing**: Integrates raw Z-coordinate data from the MediaPipe engine to maintain 3D accuracy in gesture recognition.
+*   **Coordinate Normalization**: Applies a relative-positioning transform (Nose/Wrist origin) to ensure gestures are detected regardless of the user's distance or position on screen.
+*   **Random Forest Inference**: Processes a 1,467-dimensional feature vector to classify inputs into 15 distinct expression categories.
+*   **Temporal Smoothing**: Employs a rolling majority-vote algorithm over 10 frames to filter prediction noise and stabilize visual output.
+*   **Dynamic Image Composite**: Performs real-time resizing and alpha-blending to overlay the selected meme onto the interface.
