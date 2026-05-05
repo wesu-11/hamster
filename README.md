@@ -2,7 +2,7 @@
 
 Detect facial expressions and hand gestures in real-time using your webcam, and display corresponding meme images alongside the video feed.
 
-## 🚀 Implementation Highlights & Current Status
+## Implementation Highlights & Current Status
 
 - **Balanced Dataset:** Successfully collected and curated a perfectly balanced custom dataset of exactly 3,000 samples across 15 different gesture/expression classes (200 samples per class).
 - **High-Accuracy Model Trained:** Trained a Random Forest Classifier that achieved an impressive **98.3% accuracy** on the test set. The pre-trained model is already saved and ready to use!
@@ -49,9 +49,9 @@ meme/
 pip install -r requirements.txt
 ```
 
-## Usage — 4 Steps
+## End-to-End Workflow
 
-### Step 1: Collect Data
+### Phase 1: Data Collection (The "Teaching" Phase)
 
 ```bash
 python scripts/data_collection.py
@@ -63,7 +63,7 @@ python scripts/data_collection.py
 4. Repeat this process to gather 150–200+ samples for all 15 classes to ensure a balanced dataset.
 5. Press **`q`** to quit.
 
-### Step 2: Train the Model
+### Phase 2: Model Training (The "Learning" Phase)
 
 ```bash
 python scripts/train_model.py
@@ -71,7 +71,7 @@ python scripts/train_model.py
 
 The script will automatically shuffle your dataset to prevent bias, train a Random Forest model on your 15 classes, and output the accuracy, classification report, and confusion matrix. The "brain" is then saved to the `models/` folder.
 
-### Step 3: Add Your Memes
+### Phase 3: Setup Memes (The "Creative" Phase)
 
 Place your meme images in the `memes/` folder. They must be named exactly with the corresponding integer Class IDs:
 
@@ -85,7 +85,7 @@ memes/
 
 Both `.png` (with transparency) and `.jpg`/`.jpeg` are supported. If a Class ID doesn't have a meme mapped to it, the app will simply display "Neutral".
 
-### Step 4: Run the Detector
+### Phase 4: Live Inference (The "Playing" Phase)
 
 ```bash
 python scripts/run_inference.py
