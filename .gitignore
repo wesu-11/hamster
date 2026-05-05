@@ -1,0 +1,17 @@
+# Environments
+venv/
+venv311/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Ensure memes directory is tracked
+!memes/
+!memes/*
