@@ -1,4 +1,4 @@
-# 🐹 Real-Time Expression & Hand Gesture Meme Overlay
+# 🐹 Real-Time Expression & Hand Gesture Meme Overlay 🐹
 
 Detect facial expressions and hand gestures in real-time using your webcam, and display corresponding hamster meme images alongside the video feed.
 
