@@ -23,13 +23,118 @@ Detect facial expressions and hand gestures in real-time using your webcam, and 
 
 ## Setup
 
-```bash
-# Activate virtual environment (Windows)
-.\venv311\Scripts\activate
+### Prerequisites
 
-# Install dependencies (if not already installed)
+**Python 3.11** is required — pass it explicitly, do not rely on the system
+default. The tested stack:
+
+| Component | Version |
+|-----------|---------|
+| Python | 3.11 |
+| MediaPipe | 0.10.21 |
+| CVZone | 1.6.1 |
+| NumPy | 1.26.4 |
+| OpenCV | 4.11.0.86 |
+
+### 1. Create and activate the virtual environment
+
+The environment folder is always named `venv`, regardless of which Python
+interpreter creates it.
+
+**Linux / macOS**
+
+```bash
+python3.11 -m venv venv
+source venv/bin/activate
+```
+
+Optional — using [`uv`](https://docs.astral.sh/uv/) instead of the stdlib
+`venv` module:
+
+```bash
+uv venv venv --python 3.11
+source venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.11 -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows CMD**
+
+```cmd
+py -3.11 -m venv venv
+venv\Scripts\activate.bat
+```
+
+### 2. Install dependencies
+
+With the environment activated, `python` and `pip` resolve to the Python 3.11
+interpreter inside `venv/`:
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+Or with `uv`:
+
+```bash
+uv pip install -r requirements.txt
+```
+
+Confirm the environment is consistent:
+
+```bash
+pip check
+```
+
+The `venv/` directory is git-ignored — never commit it.
+
+### 3. Run the project
+
+Run every command from the repository root with the environment activated.
+
+**1) Collect landmarks** (webcam required):
+
+```bash
+python scripts/data_collection.py
+```
+
+Enter a Class ID (0–14), press `r` to record a burst of 100 samples, `q` to
+quit. Rows are appended to `data/landmarks.csv`.
+
+**2) Train the model:**
+
+```bash
+python scripts/train_model.py
+```
+
+Reads `data/landmarks.csv` and writes `models/gesture_model.pkl` plus
+`models/label_encoder.pkl`.
+
+**3) Real-time inference** (webcam required):
+
+```bash
+python scripts/run_inference.py
+```
+
+Press `q` to quit. Meme images live in `memes/`, named by class ID
+(`0.jpg`, `1.png`, …).
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---------|-----|
+| Wrong Python version, or `python3.11: command not found` | Create the env with `python3.11 -m venv venv` (Linux/macOS) or `py -3.11 -m venv venv` (Windows) |
+| `AttributeError: module 'mediapipe' has no attribute 'solutions'` | MediaPipe is ≥ 0.10.30, which dropped the legacy API CVZone needs. Re-run `pip install -r requirements.txt` |
+| `ResolutionImpossible` or a NumPy conflict | Use Python 3.11 and install `requirements.txt` unmodified — do not pre-install a different NumPy |
+| `ModuleNotFoundError: utils` | Run from the repository root, e.g. `python scripts/run_inference.py` |
+| `[ERROR] Could not open webcam.` | Close other apps using the camera and check OS camera permissions |
+| Stale `venv311/` folder | Safe to ignore or delete — `venv/` is canonical (both are git-ignored) |
 
 ## Project Workflow
 
