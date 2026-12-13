@@ -1,5 +1,6 @@
 # Environments
 venv/
+# Legacy environment name kept ignored so an old local env is never committed
 venv311/
 
 # Python cache files
